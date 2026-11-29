@@ -80,9 +80,18 @@ async function loadProjectDetail() {
             ? `${project.year} • System Architecture Deep Dive`
             : `${project.status || 'Project'} • System Architecture Deep Dive`;
 
-        const githubActionHtml = project.githubUrl
+        const actionButtonsHtml = (project.liveUrl || project.githubUrl)
             ? `<div class="card-actions" style="margin-top: 20px;">
-                   <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn">View Source Code on GitHub ↗</a>
+                   ${project.liveUrl ? `
+                       <a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-launch">
+                           Launch Local App (${project.liveUrl}) ↗
+                       </a>
+                   ` : ''}
+                   ${project.githubUrl ? `
+                       <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn ${project.liveUrl ? 'btn-outline' : ''}">
+                           View Source Code on GitHub ↗
+                       </a>
+                   ` : ''}
                </div>`
             : '';
 
@@ -99,6 +108,31 @@ async function loadProjectDetail() {
                 ${comp.details ? `<p>${comp.details}</p>` : ''}
             </div>
         `).join('');
+
+        const archMechanismsHtml = (arch.fallbackMechanism || arch.cacheMechanism) ? `
+            <div class="arch-columns-grid">
+                ${arch.fallbackMechanism ? `
+                    <div class="arch-mechanism-card fallback-card">
+                        <span class="badge">${arch.fallbackMechanism.badge || 'Graceful Degradation'}</span>
+                        <h3>${arch.fallbackMechanism.title}</h3>
+                        <p>${arch.fallbackMechanism.description}</p>
+                        <ul class="styled-list">
+                            ${(arch.fallbackMechanism.points || []).map(pt => `<li>${pt}</li>`).join('')}
+                        </ul>
+                    </div>
+                ` : ''}
+                ${arch.cacheMechanism ? `
+                    <div class="arch-mechanism-card cache-card">
+                        <span class="badge">${arch.cacheMechanism.badge || 'Async Caching'}</span>
+                        <h3>${arch.cacheMechanism.title}</h3>
+                        <p>${arch.cacheMechanism.description}</p>
+                        <ul class="styled-list">
+                            ${(arch.cacheMechanism.points || []).map(pt => `<li>${pt}</li>`).join('')}
+                        </ul>
+                    </div>
+                ` : ''}
+            </div>
+        ` : '';
 
         const algorithmsHtml = (dd.algorithms || []).map(alg => `
             <div class="algo-card">
@@ -172,51 +206,128 @@ async function loadProjectDetail() {
             ? `<ul class="styled-list">${dd.aiIntegration.highlights.map(item => `<li>${item}</li>`).join('')}</ul>`
             : '';
 
+        const setupGuideHtml = dd.setupGuide ? `
+            <section class="card-section setup-section">
+                <h2>Local Setup & Quick Launch Guide</h2>
+                ${dd.setupGuide.intro ? `<p>${dd.setupGuide.intro}</p>` : ''}
+                <div class="setup-steps-grid">
+                    ${(dd.setupGuide.steps || []).map((st, idx) => `
+                        <div class="setup-step-card">
+                            <div class="setup-step-header">
+                                <span class="step-num">0${idx + 1}</span>
+                                <strong>${st.title}</strong>
+                            </div>
+                            <p>${st.description}</p>
+                            ${st.command ? `<pre class="code-snippet"><code>${st.command}</code></pre>` : ''}
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="launch-banner">
+                    <div>
+                        <strong>Ready to run the Sorting Hat locally?</strong>
+                        <p>Once your local Uvicorn server is listening on port 8000, click below to open the application in a new browser tab:</p>
+                    </div>
+                    <div class="card-actions" style="margin-top: 0;">
+                        <a href="${project.liveUrl || 'http://127.0.0.1:8000'}" target="_blank" rel="noopener noreferrer" class="btn btn-launch">
+                            Open Live Server (${project.liveUrl || 'http://127.0.0.1:8000'}) ↗
+                        </a>
+                        ${project.githubUrl ? `
+                            <a href="${project.githubUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                                GitHub Repository ↗
+                            </a>
+                        ` : ''}
+                    </div>
+                </div>
+            </section>
+        ` : '';
+
+        const mediaGalleryHtml = Array.isArray(dd.mediaGallery) && dd.mediaGallery.length ? `
+            <section class="card-section">
+                <h2>Interactive Media & Execution Gallery</h2>
+                <p class="section-note">Screenshots and live video captures showcasing the split-screen selector, dynamic house/nation themes, flanking side crests, MongoDB cache hits, and Wikipedia error handling.</p>
+                <div class="media-gallery-grid">
+                    ${dd.mediaGallery.map(item => `
+                        <figure class="media-card">
+                            <div class="media-frame">
+                                ${item.type === 'video' ? `
+                                    <video controls preload="metadata">
+                                        <source src="${encodeURI(item.path)}" type="video/mp4">
+                                        Your browser does not support HTML5 video.
+                                    </video>
+                                ` : `
+                                    <a href="${encodeURI(item.path)}" target="_blank" rel="noopener noreferrer" title="Click to view full-size image">
+                                        <img src="${encodeURI(item.path)}" alt="${item.title}">
+                                    </a>
+                                `}
+                            </div>
+                            <figcaption class="media-caption">
+                                <div class="media-caption-header">
+                                    <strong>${item.title}</strong>
+                                    <span class="badge">${item.tag || (item.type === 'video' ? 'Video Demo' : 'Screenshot')}</span>
+                                </div>
+                                <p>${item.caption}</p>
+                            </figcaption>
+                        </figure>
+                    `).join('')}
+                </div>
+            </section>
+        ` : '';
+
         container.innerHTML = `
             <header class="project-hero">
                 <span class="badge">${badgeLabel}</span>
                 <h1>${project.title}</h1>
                 <p class="project-lead">${description}</p>
                 <div class="tech-tags">${techBadges}</div>
-                ${githubActionHtml}
+                ${actionButtonsHtml}
             </header>
 
             ${dd.overview || highlightsHtml ? `
                 <section class="card-section">
-                    <h2>1. Project Overview & Key Highlights</h2>
+                    <h2>Project Overview & Key Highlights</h2>
                     ${dd.overview ? `<p>${dd.overview}</p>` : ''}
                     ${highlightsHtml}
                 </section>
             ` : ''}
 
-            ${dd.architectureSummary || pipelineHtml || diagramPath ? `
-                <section class="card-section">
-                    <h2>2. System Architecture & Flow</h2>
+            ${dd.architectureSummary || pipelineHtml || diagramPath || componentsHtml || archMechanismsHtml ? `
+                <section class="card-section architecture-tab-section">
+                    <h2>System Architecture, Layers & Resilience Mechanisms</h2>
                     ${dd.architectureSummary ? `<p>${dd.architectureSummary}</p>` : ''}
                     ${pipelineHtml ? `<div class="arch-pipeline">${pipelineHtml}</div>` : ''}
                     ${diagramPath ? `
                         <div class="strategy-box diagram-placeholder" style="margin-top: 20px;">
                             <strong>${diagramCaption}</strong>
-                            <img src="${encodeURI(diagramPath)}" alt="${diagramCaption}"
-                                 onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 4px;">Click the architecture diagram to open full resolution in a new tab</p>
+                            <a href="${encodeURI(diagramPath)}" target="_blank" rel="noopener noreferrer">
+                                <img src="${encodeURI(diagramPath)}" alt="${diagramCaption}"
+                                     onerror="this.style.display='none'; this.parentElement.nextElementSibling.style.display='block';">
+                            </a>
                             <p style="display:none; color:#38bdf8; margin-top:8px;">
                                 [Diagram missing: verify <code>${diagramPath}</code>]
                             </p>
                         </div>
                     ` : ''}
-                </section>
-            ` : ''}
 
-            ${componentsHtml ? `
-                <section class="card-section">
-                    <h2>3. Core Components</h2>
-                    <div class="components-grid">${componentsHtml}</div>
+                    ${componentsHtml ? `
+                        <div class="arch-layers-block">
+                            <h3 class="sub-heading">System Layers & Core Components</h3>
+                            <div class="components-grid">${componentsHtml}</div>
+                        </div>
+                    ` : ''}
+
+                    ${archMechanismsHtml ? `
+                        <div class="arch-layers-block">
+                            <h3 class="sub-heading">Fault-Tolerant Fallback & Asynchronous Caching Architecture</h3>
+                            ${archMechanismsHtml}
+                        </div>
+                    ` : ''}
                 </section>
             ` : ''}
 
             ${dd.aiIntegration ? `
                 <section class="card-section">
-                    <h2>4. Gemini AI Integration & Fault Tolerance</h2>
+                    <h2>Gemini AI Integration & Fault Tolerance</h2>
                     <p>${dd.aiIntegration.overview || ''}</p>
                     ${aiHighlightsHtml}
                 </section>
@@ -224,14 +335,18 @@ async function loadProjectDetail() {
 
             ${algorithmsHtml ? `
                 <section class="card-section">
-                    <h2>5. Cryptanalysis Algorithms</h2>
+                    <h2>Cryptanalysis Algorithms</h2>
                     <div class="algo-grid">${algorithmsHtml}</div>
                 </section>
             ` : ''}
 
+            ${setupGuideHtml}
+
+            ${mediaGalleryHtml}
+
             ${runsHtml ? `
                 <section class="card-section">
-                    <h2>6. Live Terminal Runs & Cipher Walkthroughs</h2>
+                    <h2>Live Terminal Runs & Cipher Walkthroughs</h2>
                     <p class="section-note">End-to-end execution traces showing plaintext transformation, cipher parameters, and automated pipeline decryption.</p>
                     ${runsHtml}
                 </section>

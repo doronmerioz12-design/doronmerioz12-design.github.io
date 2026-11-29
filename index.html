@@ -4,7 +4,7 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>Doron Merioz | Backend & Software Engineering Portfolio</title>
-	<link rel="stylesheet" href="style.css">
+	<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 	<header class="hero">
@@ -13,7 +13,7 @@
 			<p class="subtitle">3rd Year Computer Science Student @ The Hebrew University of Jerusalem</p>
 			<p class="tagline">Specializing in Backend Architecture, Concurrent Systems & AI Integration</p>
 			<div class="links">
-				<a href="https://github.com/doronmerioz12-design" target="_blank" class="btn">GitHub</a>
+				<a href="https://github.com/doronmerioz12-design" target="_blank" rel="noopener noreferrer" class="btn">GitHub</a>
 				<a href="mailto:doronmerioz12@gmail.com" class="btn btn-outline">Contact Me</a>
 			</div>
 		</div>
@@ -29,9 +29,9 @@
 			</p>
 			<p>
 				Passionate about building modular, scalable backend systems using <strong>Java (Spring Boot)</strong>,
-				<strong>Python (FastAPI)</strong>, and <strong>PostgreSQL</strong>. I enjoy applying clean OOP design
-				patterns (Strategy, Observer, Factory), designing secure database schemas, and integrating LLMs into
-				practical engineering pipelines.
+				<strong>Python (FastAPI)</strong>, <strong>PostgreSQL</strong>, and <strong>MongoDB</strong>. I enjoy applying clean OOP design
+				patterns (Strategy, Observer, Factory), designing resilient database and caching layers, and integrating LLMs
+				with local NLP embedding fallbacks into practical engineering pipelines.
 			</p>
 		</section>
 		
@@ -48,23 +48,23 @@
 			<div class="skills-grid">
 				<div>
 					<h3>Backend & Databases</h3>
-					<p>Java, Spring Boot 3, Spring Security, Spring Data JPA, Python, FastAPI, PostgreSQL, MongoDB, REST APIs</p>
+					<p>Java, Spring Boot 3, Spring Security, Spring Data JPA, Python, FastAPI, PostgreSQL, MongoDB (Motor Async), REST APIs</p>
 				</div>
 				<div>
 					<h3>Systems & Testing</h3>
-					<p>C/C++, Multi-threading, OOP & Design Patterns, JUnit 5, Mockito, MockMvc, Git, Linux/WSL</p>
+					<p>C/C++, Multi-threading, OOP & Design Patterns (Strategy, Factory, Observer), JUnit 5, Mockito, MockMvc, Git, Linux/WSL</p>
 				</div>
 				<div>
 					<h3>AI & Core Coursework</h3>
-					<p>Gemini AI, NLP & Semantic Search, Algorithms (91), Discrete Math (89), OOP (82), Operating Systems</p>
+					<p>Gemini AI, Sentence-Transformers, NLP & Vector Cosine Similarity, Algorithms (91), Discrete Math (89), OOP (82), Operating Systems</p>
 				</div>
 			</div>
 		</section>
 	</main>
 	
-	<!-- חלונית פירוט מעמיק שנפתחת באותו עמוד (Modal) -->
+	<!-- Interactive Project Deep Dive Modal -->
 	<div id="project-modal" class="modal hidden" onclick="closeModalOnBackdrop(event)">
-		<div class="modal-content">
+		<div class="modal-content modal-wide">
 			<button class="modal-close" onclick="closeProjectModal()">✕ Close</button>
 			<div id="modal-body"></div>
 		</div>
@@ -77,6 +77,6 @@
 		</div>
 	</footer>
 	
-	<script src="app.js"></script>
+	<script src="app.js?v=4"></script>
 </body>
 </html>

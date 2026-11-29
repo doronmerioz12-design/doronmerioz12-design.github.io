@@ -5,7 +5,10 @@
       "title": "ULTRA — Bletchley Park Intelligence Pipeline",
       "subtitle": "Modular Java & PostgreSQL Cryptanalysis, Gemini Classification & Observer Routing Engine",
       "category": "Backend & Systems Architecture",
+      "year": "2026",
       "status": "Completed",
+      "displayType": "ARCHITECTURE_DIAGRAM",
+      "githubUrl": "https://github.com/doronmerioz12-design",
       "highlights": [
         "Decoupled interception, strategy-based cryptanalysis, AI triage, and need-to-know branch dispatch",
         "Automated blind Vigenère cryptanalysis via Kasiski examination and frequency analysis",
@@ -24,34 +27,42 @@
       ],
       "architecture": {
         "diagramPath": "assets/ULTRA diagrm.webp",
+        "diagramCaption": "ULTRA Intelligence Pipeline — System Architecture",
         "components": [
           {
             "name": "Ultra.Main & Ultra",
-            "role": "Entry point and pipeline orchestrator coordinating queue polling, decryption, classification, and observer dispatch"
+            "role": "Pipeline Orchestrator",
+            "details": "Entry point and pipeline orchestrator coordinating queue polling, decryption, classification, and observer dispatch."
           },
           {
             "name": "RadioStationSimulator & Repository",
-            "role": "Simulates intercepted radio transmissions, validates cipher types, and manages message states in the PostgreSQL INPUT table"
+            "role": "Ingestion & PostgreSQL Persistence",
+            "details": "Simulates intercepted radio transmissions, validates cipher types, and manages transactional message states in the PostgreSQL INPUT table."
           },
           {
             "name": "CipherFactory & CipherType",
-            "role": "Fail-fast enum validation and Factory resolution for concrete DecryptionStrategy implementations"
+            "role": "Factory Pattern & Validation",
+            "details": "Fail-fast enum validation and Factory resolution for concrete DecryptionStrategy implementations."
           },
           {
             "name": "CaesarDecrypt & VigenereCracker",
-            "role": "Statistical cryptanalysis strategies (26-shift chi-squared scoring for Caesar; Kasiski key-length estimation + coset frequency analysis for Vigenère)"
+            "role": "Statistical Cryptanalysis Strategies",
+            "details": "26-shift chi-squared scoring for Caesar; Kasiski key-length estimation + coset frequency analysis for blind Vigenère decryption."
           },
           {
             "name": "MessageClassifier & LlmMessageClassifier",
-            "role": "Semantic triage via Gemini REST API returning Branch and Urgency, with HTTP/1.1 timeouts, 429 retry backoff, and safe fallback"
+            "role": "AI Semantic Triage & Resilience",
+            "details": "Semantic triage via Gemini REST API returning Branch and Urgency, with HTTP/1.1 timeouts, 429 retry backoff, and safe fallback."
           },
           {
             "name": "Observer & AbstractBranchObserver",
-            "role": "Pub/Sub need-to-know routing across Navy, RAF, Army, PM_OFFICE, and SHAEF headquarters"
+            "role": "Pub/Sub Need-to-Know Routing",
+            "details": "Dispatches decrypted intelligence across Navy, RAF, Army, PM_OFFICE, and SHAEF headquarters."
           }
         ]
       },
       "deepDive": {
+        "overview": "An end-to-end backend intelligence pipeline inspired by Bletchley Park's WWII ULTRA operations. Built with Java 21 and PostgreSQL, the system intercepts encrypted radio traffic, performs automated blind statistical cryptanalysis without prior key knowledge, classifies tactical urgency via Google Gemini AI, and routes intelligence to military branches using the Observer pattern.",
         "terminalRuns": [
           {
             "runNumber": 1,
@@ -82,6 +93,187 @@
             "ciphertext": "VTTUAGPPD MNNYOB CQAEZBYX CPYDDED YPOB XYBWYNY JMYNDC NYX BOEMMYXMYCYN ZKDYBNFC WYFOWYWDXDC",
             "routingResult": "ALL | ROUTINE",
             "screenshotPath": "assets/run3.png"
+          }
+        ]
+      }
+    },
+    {
+      "id": "sorting-hat",
+      "title": "Sorting Hat — AI & NLP Multi-Universe Character Classifier",
+      "subtitle": "Full-Stack AI Web Application with FastAPI, MongoDB Async Caching, Wikipedia Retrieval & Local SentenceTransformer Fallback",
+      "category": "Full-Stack AI & Backend Architecture",
+      "year": "2026",
+      "status": "Completed",
+      "displayType": "ARCHITECTURE_DIAGRAM",
+      "githubUrl": "https://github.com/doronmerioz12-design/sorting-hat-project",
+      "liveUrl": "http://127.0.0.1:8000",
+      "highlights": [
+        "Full-Stack AI application classifying historical and fictional figures into Hogwarts Houses or Avatar Elemental Nations",
+        "Asynchronous MongoDB caching via Motor (AsyncIOMotorClient) keyed by character name and universe for instant repeat lookups",
+        "Automated biographical extraction from the English Wikipedia API (lead summary, biography, early life, and personality sections)",
+        "Graceful Degradation via Strategy & Factory patterns: automatic failover from Google Gemini AI to local SentenceTransformer ('all-MiniLM-L6-v2') cosine similarity",
+        "Dynamic frontend experience with split-screen universe selection, 4-stage sequential clockwise emblem loader, house/nation color themes, and semi-transparent flanking crests"
+      ],
+      "techStack": [
+        "Python 3.12",
+        "FastAPI",
+        "Uvicorn",
+        "Google Gemini API",
+        "Sentence-Transformers",
+        "MongoDB (Motor Async)",
+        "Wikipedia API",
+        "NumPy",
+        "HTML5 / CSS3 / Vanilla JS"
+      ],
+      "architecture": {
+        "diagramPath": "assets/sorting_hat_architecture.png",
+        "diagramCaption": "Sorting Hat AI & NLP Pipeline — End-to-End System Architecture (FastAPI, MongoDB Cache, Wikipedia API, Gemini AI & Local Vector Fallback)",
+        "components": [
+          {
+            "name": "FastAPI Application Server (server.py)",
+            "role": "Backend Controller & Lifecycle Manager",
+            "details": "Exposes the asynchronous GET /sort endpoint, manages application lifespan startup routines, coordinates cache lookups, Wikipedia retrieval, AI/NLP sorting, and mounts the static frontend assets."
+          },
+          {
+            "name": "Wikipedia Biographical Extractor (nlp/wiki_client.py)",
+            "role": "External Knowledge Ingestion",
+            "details": "Wraps wikipedia-api to query English Wikipedia articles and aggregate the introductory summary alongside 'biography', 'early life', and 'personality' sections into the Person domain object."
+          },
+          {
+            "name": "Classification Strategy & Factory (sorting/)",
+            "role": "Strategy & Factory Design Patterns",
+            "details": "Decouples universe-specific sorting logic via SortingFactory and the abstract SortingStrategy base class, with concrete HogwartsStrategy and AvatarStrategy implementations."
+          },
+          {
+            "name": "MongoDB Async Persistence (core/database.py & history_manager.py)",
+            "role": "Non-Blocking Cache Layer (Motor)",
+            "details": "Connects to MongoDB (sorting_hat_db.characters) via AsyncIOMotorClient. Caches Person biographies and per-universe assignments (world_assignments) to serve repeat queries instantaneously."
+          },
+          {
+            "name": "Person Domain Model (models/person.py)",
+            "role": "Data Container & Serialization",
+            "details": "Encapsulates character metadata, raw biographical summary, NumPy embedding vector, and universe-to-house mapping with to_dict() and from_dict() MongoDB serialization helpers."
+          },
+          {
+            "name": "Dynamic Frontend UI (static/index.html, script.js, style.css)",
+            "role": "Interactive Client & Theme Engine",
+            "details": "Features a split-screen universe selector, persistent session user_id, a guaranteed 4-second clockwise quadrant glow loader, dynamic CSS theme switching, and semi-transparent flanking crests on both sides of the screen."
+          }
+        ],
+        "fallbackMechanism": {
+          "badge": "Graceful Degradation • Local NLP",
+          "title": "Automatic Fallback to SentenceTransformer & Cosine Similarity",
+          "description": "To guarantee 100% service availability even when the external Google Gemini API encounters network failures, timeouts, or rate-limit quota exhaustion, the backend automatically transitions to an in-memory NLP vector similarity engine.",
+          "points": [
+            "Primary Route: Queries Google Gemini (gemini-3.5-flash) with the character's Wikipedia summary to generate both a house/nation classification and a tailored qualitative justification in JSON format.",
+            "Automatic Failover Trigger: Any exception or quota limit from the Gemini API is caught gracefully inside server.py without failing the client request.",
+            "Local Vector Encoding: The pre-loaded SentenceTransformer ('all-MiniLM-L6-v2') model encodes the character's biographical summary into a dense numerical vector (person_vector).",
+            "Strategy Resolution & Cosine Similarity: SortingFactory instantiates HogwartsStrategy or AvatarStrategy, which compares person_vector against pre-computed benchmark trait embeddings for each house/nation using Cosine Similarity: dot(v1, v2) / (||v1|| * ||v2||)."
+          ]
+        },
+        "cacheMechanism": {
+          "badge": "High-Performance Caching • Motor + MongoDB",
+          "title": "Asynchronous MongoDB Caching Mechanism",
+          "description": "Repeat queries for the same character and universe bypass external Wikipedia HTTP calls and LLM/NLP inference entirely by leveraging an asynchronous MongoDB document cache.",
+          "points": [
+            "Composite Lookup Key: HistoryManager.get_cached_person(user_id, name) queries sorting_hat_db.characters using the client's session user_id and normalized character name.",
+            "Cache Hit Path: If the character document exists and already holds an entry in world_assignments[universe], FastAPI immediately returns the cached house/nation and reasoning.",
+            "Cross-Universe Reuse: If a cached character is queried in a second universe (e.g., sorted in Hogwarts first, then queried in Avatar), the cached Wikipedia biography is reused while only the new universe classification is computed.",
+            "Cache Miss & Upsert: On a cache miss, once Wikipedia extraction and AI/NLP classification complete, HistoryManager.save_person performs an asynchronous MongoDB upsert ($set) storing both the biography and world_assignments[universe]."
+          ]
+        }
+      },
+      "deepDive": {
+        "overview": "Sorting Hat is an AI-powered Full-Stack web application that classifies historical figures and fictional characters into Hogwarts Houses (Gryffindor, Slytherin, Ravenclaw, Hufflepuff) or Avatar Elemental Nations (Fire Nation, Water Tribe, Earth Kingdom, Air Nomads). The system combines real-time biographical extraction from Wikipedia, semantic analysis via Google Gemini AI, a resilient local SentenceTransformer vector-similarity fallback implemented with the Strategy and Factory patterns, asynchronous MongoDB caching, and an immersive frontend featuring dynamic house/nation color themes, semi-transparent flanking crests on both sides of the screen, and a custom 4-stage sequential loading screen.",
+        "architectureSummary": "The request lifecycle is engineered around low latency and fault tolerance. Every incoming GET /sort request first checks the asynchronous MongoDB cache before reaching out to external APIs, and pairs generative AI classification with a deterministic local vector-embedding fallback.",
+        "pipelineStages": [
+          {
+            "title": "Universe Selection & Request",
+            "desc": "User picks Hogwarts or Avatar on the split screen, enters a name, and triggers GET /sort alongside the 4-emblem sequential loader."
+          },
+          {
+            "title": "MongoDB Cache Check",
+            "desc": "HistoryManager queries MongoDB via Motor. A Cache Hit returns the stored house and reasoning immediately; a Cache Miss proceeds to Wikipedia."
+          },
+          {
+            "title": "Wikipedia Bio Extraction",
+            "desc": "WikiClient fetches the character's summary, biography, early life, and personality sections (or returns not_found if absent)."
+          },
+          {
+            "title": "Gemini AI / NLP Fallback",
+            "desc": "Classifies via Gemini API (JSON house + reason), or automatically falls back to SentenceTransformer + Strategy Pattern cosine similarity."
+          },
+          {
+            "title": "MongoDB Upsert & Dynamic UI",
+            "desc": "Persists the result in MongoDB and updates the client DOM with the house/nation theme, flanking side crests, and detailed reasoning."
+          }
+        ],
+        "setupGuide": {
+          "title": "Local Setup & Execution Guide",
+          "intro": "Follow these steps to clone, configure, and run the Sorting Hat Full-Stack server locally on port 8000:",
+          "steps": [
+            {
+              "title": "Clone the Repository",
+              "description": "Clone the project repository from GitHub and navigate into the project directory:",
+              "command": "git clone https://github.com/doronmerioz12-design/sorting-hat-project.git\ncd sorting-hat-project"
+            },
+            {
+              "title": "Install Python Dependencies",
+              "description": "Create/activate a virtual environment and install all required backend, AI, NLP, and MongoDB packages:",
+              "command": "pip install -r requirements.txt"
+            },
+            {
+              "title": "Configure Environment Variables (.env)",
+              "description": "Create a .env file in the project root containing your Google Gemini API key and MongoDB connection URI:",
+              "command": "GEMINI_API_KEY=your_gemini_api_key_here\nMONGO_URI=mongodb://localhost:27017"
+            },
+            {
+              "title": "Start the Local FastAPI Server",
+              "description": "Launch the Uvicorn ASGI server with live reload enabled on http://127.0.0.1:8000:",
+              "command": "uvicorn server:app --reload"
+            },
+            {
+              "title": "Launch the Application in a New Window",
+              "description": "Click the launch button below (or open http://127.0.0.1:8000 in your browser) to interact with the live Sorting Hat interface.",
+              "command": ""
+            }
+          ]
+        },
+        "mediaGallery": [
+          {
+            "type": "image",
+            "tag": "UI Screenshot • Split Screen",
+            "title": "Split-Screen Universe Selection (Hogwarts vs. Avatar)",
+            "path": "assets/sorting hat open page.png",
+            "caption": "The interactive opening screen allowing users to choose between the Hogwarts Houses universe and the Avatar Elemental Nations universe with smooth hover expansion."
+          },
+          {
+            "type": "image",
+            "tag": "UI Screenshot • Hogwarts Result",
+            "title": "Hogwarts Sorting Result with Flanking Crests & AI Reasoning",
+            "path": "assets/tywin hogwarts.png",
+            "caption": "Sorting result for Tywin Lannister into Slytherin, showcasing the dynamic green-and-silver Slytherin theme, semi-transparent flanking crests on both sides of the screen, and detailed biographical reasoning."
+          },
+          {
+            "type": "video",
+            "tag": "Video Demo • Avatar Flow",
+            "title": "Avatar Universe Demo — 4-Stage Loader & Dynamic Result",
+            "path": "assets/demo_fast.mp4",
+            "caption": "End-to-end demonstration of selecting the Avatar universe, running the clockwise 4-element sequential glow loading screen, and displaying the themed elemental nation result."
+          },
+          {
+            "type": "video",
+            "tag": "Video Demo • Hogwarts & MongoDB Cache",
+            "title": "Hogwarts Sorting & Instant Repeat Cache Verification (Severus Snape)",
+            "path": "assets/record snape.mp4",
+            "caption": "Demonstrates sorting Severus Snape into Hogwarts followed by a repeat execution verifying fast retrieval from the MongoDB cache while preserving a smooth animation cycle."
+          },
+          {
+            "type": "video",
+            "tag": "Video Demo • Edge-Case Handling",
+            "title": "Wikipedia 'Name Not Found' Graceful Error State",
+            "path": "assets/name not found.mp4",
+            "caption": "Demonstrates how the system handles a query for a name that does not exist on Wikipedia, transitioning cleanly to a dedicated neutral Not-Found modal state without crashing."
           }
         ]
       }
