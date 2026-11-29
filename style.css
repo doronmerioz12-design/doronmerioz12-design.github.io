@@ -14,6 +14,10 @@
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     background-color: var(--bg);
+    background-image: linear-gradient(rgba(10, 15, 28, 0.50), rgba(10, 15, 28, 0.64)), url("assets/app%20background.webp");
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
     color: var(--text);
     line-height: 1.6;
 }
@@ -60,8 +64,11 @@ body {
 
 .hero {
     padding: 70px 0 50px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.25);
     text-align: center;
+    background: rgba(10, 15, 28, 0.72);
+    backdrop-filter: blur(5px);
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
 }
 
 .hero h1 { font-size: 2.8rem; margin-bottom: 10px; }
@@ -97,8 +104,14 @@ body {
     box-shadow: 0 4px 14px rgba(34, 197, 94, 0.25);
 }
 
-section { padding: 40px 0; }
-h2 { font-size: 1.75rem; margin-bottom: 18px; border-left: 4px solid var(--accent); padding-left: 12px; }
+section { padding: 36px 0; }
+h2 {
+    font-size: 1.75rem;
+    margin-bottom: 18px;
+    border-left: 4px solid var(--accent);
+    padding-left: 12px;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+}
 .sub-heading {
     font-size: 1.25rem;
     color: var(--accent);
@@ -106,21 +119,42 @@ h2 { font-size: 1.75rem; margin-bottom: 18px; border-left: 4px solid var(--accen
     padding-bottom: 6px;
     border-bottom: 1px solid var(--border);
 }
-.section-note { color: var(--text-muted); font-size: 0.92rem; margin-bottom: 22px; }
+.section-note {
+    color: #cbd5e1;
+    font-size: 0.92rem;
+    margin-bottom: 22px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+#projects > h2,
+#projects > .section-note {
+    background: rgba(10, 15, 28, 0.76);
+    backdrop-filter: blur(6px);
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.22);
+}
+
+#projects > h2 {
+    border-left: 4px solid var(--accent);
+    margin-bottom: 12px;
+}
 
 .card-section {
-    background: rgba(30, 41, 59, 0.55);
-    border: 1px solid var(--border);
+    background: rgba(10, 15, 28, 0.80);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(148, 163, 184, 0.28);
     border-radius: 12px;
     padding: 28px;
     margin-bottom: 28px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
 }
 
-.card-section p { margin-bottom: 15px; color: #cbd5e1; }
+.card-section p { margin-bottom: 15px; color: #e2e8f0; }
 
 .styled-list {
     padding-left: 22px;
-    color: #cbd5e1;
+    color: #e2e8f0;
     margin-top: 10px;
 }
 
@@ -136,15 +170,18 @@ h2 { font-size: 1.75rem; margin-bottom: 18px; border-left: 4px solid var(--accen
 .projects-grid { display: flex; flex-direction: column; gap: 28px; }
 
 .project-card {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
+    background: rgba(10, 15, 28, 0.82);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(148, 163, 184, 0.28);
     border-radius: 12px;
     padding: 28px;
-    transition: border-color 0.2s;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
 }
 
 .project-card:hover {
-    border-color: rgba(56, 189, 248, 0.55);
+    border-color: rgba(56, 189, 248, 0.65);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
 }
 
 .project-header {
@@ -638,11 +675,13 @@ h2 { font-size: 1.75rem; margin-bottom: 18px; border-left: 4px solid var(--accen
 .skills-grid p { font-size: 0.95rem; }
 
 footer {
-    border-top: 1px solid var(--border);
+    border-top: 1px solid rgba(148, 163, 184, 0.25);
     padding: 30px 0;
     text-align: center;
-    color: var(--text-muted);
+    color: #cbd5e1;
     font-size: 0.9rem;
+    background: rgba(10, 15, 28, 0.85);
+    backdrop-filter: blur(6px);
 }
 .disclaimer { font-size: 0.8rem; margin-top: 8px; opacity: 0.7; }
 
@@ -745,11 +784,13 @@ footer {
     margin-bottom: 6px;
 }
 
-/* ULTRA & Project DnD Deep Dive Custom Background Overlay */
+/* ULTRA, Project DnD & Sorting Hat Deep Dive Custom Background Overlay */
 body.ultra-deep-dive .top-nav,
 body.ultra-deep-dive footer,
 body.dnd-deep-dive .top-nav,
-body.dnd-deep-dive footer {
+body.dnd-deep-dive footer,
+body.sorting-deep-dive .top-nav,
+body.sorting-deep-dive footer {
     background: rgba(10, 15, 28, 0.88);
     backdrop-filter: blur(6px);
 }
@@ -764,10 +805,17 @@ body.dnd-deep-dive .card-section,
 body.dnd-deep-dive .component-card,
 body.dnd-deep-dive .arch-mechanism-card,
 body.dnd-deep-dive .pipeline-step,
-body.dnd-deep-dive .media-card {
+body.dnd-deep-dive .media-card,
+body.sorting-deep-dive .project-hero,
+body.sorting-deep-dive .card-section,
+body.sorting-deep-dive .component-card,
+body.sorting-deep-dive .arch-mechanism-card,
+body.sorting-deep-dive .pipeline-step,
+body.sorting-deep-dive .setup-step-card,
+body.sorting-deep-dive .media-card {
     background: rgba(10, 15, 28, 0.82);
     backdrop-filter: blur(6px);
-    border: 1px solid rgba(148, 163, 184, 0.25);
+    border: 1px solid rgba(148, 163, 184, 0.28);
     border-radius: 12px;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
 }
@@ -775,7 +823,9 @@ body.dnd-deep-dive .media-card {
 body.ultra-deep-dive .project-hero,
 body.ultra-deep-dive .card-section,
 body.dnd-deep-dive .project-hero,
-body.dnd-deep-dive .card-section {
+body.dnd-deep-dive .card-section,
+body.sorting-deep-dive .project-hero,
+body.sorting-deep-dive .card-section {
     padding: 24px;
     margin-bottom: 24px;
 }

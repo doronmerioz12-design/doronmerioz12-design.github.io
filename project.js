@@ -49,23 +49,32 @@ async function loadProjectDetail() {
 
         const isUltra = project.id === 'ultra';
         const isDnd = project.id === 'projectdnd';
+        const isSortingHat = project.id === 'sorting-hat';
         document.body.classList.toggle('ultra-deep-dive', isUltra);
         document.body.classList.toggle('dnd-deep-dive', isDnd);
+        document.body.classList.toggle('sorting-deep-dive', isSortingHat);
 
         if (isUltra) {
             const bgImage = encodeURI('assets/enigma backgorund image.webp');
-            document.body.style.backgroundImage = `url("${bgImage}")`;
+            document.body.style.backgroundImage = `linear-gradient(rgba(10, 15, 28, 0.42), rgba(10, 15, 28, 0.55)), url("${bgImage}")`;
             document.body.style.backgroundSize = 'cover';
             document.body.style.backgroundPosition = 'center top';
             document.body.style.backgroundAttachment = 'fixed';
             document.body.style.backgroundColor = '#0a0f1c';
         } else if (isDnd) {
             const bgImage = encodeURI('assets/dnd_dice_background.jpg');
-            document.body.style.backgroundImage = `url("${bgImage}")`;
+            document.body.style.backgroundImage = `linear-gradient(rgba(8, 11, 20, 0.40), rgba(8, 11, 20, 0.55)), url("${bgImage}")`;
             document.body.style.backgroundSize = 'cover';
             document.body.style.backgroundPosition = 'center center';
             document.body.style.backgroundAttachment = 'fixed';
             document.body.style.backgroundColor = '#080b14';
+        } else if (isSortingHat) {
+            const bgImage = encodeURI('assets/sorting hat background.webp');
+            document.body.style.backgroundImage = `linear-gradient(rgba(10, 15, 28, 0.45), rgba(10, 15, 28, 0.60)), url("${bgImage}")`;
+            document.body.style.backgroundSize = 'cover';
+            document.body.style.backgroundPosition = 'center center';
+            document.body.style.backgroundAttachment = 'fixed';
+            document.body.style.backgroundColor = '#0a0f1c';
         } else {
             document.body.style.backgroundImage = '';
             document.body.style.backgroundSize = '';
