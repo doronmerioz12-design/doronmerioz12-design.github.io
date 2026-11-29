@@ -96,7 +96,7 @@ function buildModalContentHtml(project) {
         <div class="arch-columns-grid">
             ${arch.fallbackMechanism ? `
                 <div class="arch-mechanism-card fallback-card">
-                    <span class="badge">${arch.fallbackMechanism.badge || 'Graceful Degradation'}</span>
+                    <span class="badge">${arch.fallbackMechanism.badge || 'Resilience & Error Handling'}</span>
                     <h4>${arch.fallbackMechanism.title}</h4>
                     <p>${arch.fallbackMechanism.description}</p>
                     <ul class="styled-list">
@@ -106,7 +106,7 @@ function buildModalContentHtml(project) {
             ` : ''}
             ${arch.cacheMechanism ? `
                 <div class="arch-mechanism-card cache-card">
-                    <span class="badge">${arch.cacheMechanism.badge || 'Async Caching'}</span>
+                    <span class="badge">${arch.cacheMechanism.badge || 'Architecture & Verification'}</span>
                     <h4>${arch.cacheMechanism.title}</h4>
                     <p>${arch.cacheMechanism.description}</p>
                     <ul class="styled-list">
@@ -149,7 +149,7 @@ function buildModalContentHtml(project) {
 
     const galleryHtml = Array.isArray(dd.mediaGallery) && dd.mediaGallery.length ? `
         <div class="modal-section">
-            <h4>Interactive Media & Demo Gallery</h4>
+            <h4>Execution Screenshots, Test Reports & Demo Gallery</h4>
             <div class="media-gallery-grid">
                 ${dd.mediaGallery.map(item => `
                     <figure class="media-card">
@@ -160,7 +160,7 @@ function buildModalContentHtml(project) {
                                     Your browser does not support HTML5 video.
                                 </video>
                             ` : `
-                                <a href="${encodeURI(item.path)}" target="_blank" rel="noopener noreferrer">
+                                <a href="${encodeURI(item.path)}" target="_blank" rel="noopener noreferrer" title="Click to open full-size screenshot">
                                     <img src="${encodeURI(item.path)}" alt="${item.title}">
                                 </a>
                             `}
@@ -239,7 +239,6 @@ function closeProjectModal() {
     modal.classList.add('hidden');
     document.body.style.overflow = '';
     if (body) {
-        // Stop any playing videos when closing modal
         body.querySelectorAll('video').forEach(v => v.pause());
     }
 }
@@ -301,6 +300,28 @@ async function loadProjects() {
                 ? `<ul class="styled-list card-highlights">${project.highlights.map(h => `<li>${h}</li>`).join('')}</ul>`
                 : '';
 
+            const galleryItems = Array.isArray(project.deepDive?.mediaGallery)
+                ? project.deepDive.mediaGallery.filter(m => m.type !== 'video')
+                : [];
+            const previewStripHtml = galleryItems.length
+                ? `
+                    <div class="card-media-preview">
+                        <div class="preview-header">
+                            <strong>Execution & Verification Captures (${galleryItems.length} Screenshots)</strong>
+                            <span>Click any image to view full size or open Deep Dive for full captions</span>
+                        </div>
+                        <div class="preview-thumbs-grid">
+                            ${galleryItems.map(item => `
+                                <a href="${encodeURI(item.path)}" target="_blank" rel="noopener noreferrer" class="preview-thumb-card" title="${item.title}">
+                                    <img src="${encodeURI(item.path)}" alt="${item.title}">
+                                    <span>${item.title}</span>
+                                </a>
+                            `).join('')}
+                        </div>
+                    </div>
+                `
+                : '';
+
             const liveLaunchButton = project.liveUrl
                 ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-launch btn-sm">
                        Launch Local App (${project.liveUrl}) ↗
@@ -323,6 +344,7 @@ async function loadProjects() {
                     ${highlightsHtml}
                     <div class="tech-tags">${techBadges}</div>
                     ${dynamicContent}
+                    ${previewStripHtml}
                     <div class="card-actions">
                         <a href="${deepDiveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-sm">
                             Project Deep Dive & Architecture ↗

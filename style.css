@@ -230,6 +230,72 @@ h2 { font-size: 1.75rem; margin-bottom: 18px; border-left: 4px solid var(--accen
     border-color: var(--accent);
 }
 
+/* Main Card Media Preview Strip */
+.card-media-preview {
+    background: #0f172a;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    margin: 16px 0;
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.preview-header strong {
+    color: var(--text);
+    font-size: 0.95rem;
+}
+
+.preview-header span {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+}
+
+.preview-thumbs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+}
+
+.preview-thumb-card {
+    background: #020617;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s, transform 0.15s;
+}
+
+.preview-thumb-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.preview-thumb-card img {
+    width: 100%;
+    height: 125px;
+    object-fit: contain;
+    background: #020617;
+    border-bottom: 1px solid var(--border);
+    padding: 4px;
+}
+
+.preview-thumb-card span {
+    padding: 8px 10px;
+    font-size: 0.8rem;
+    color: #cbd5e1;
+    line-height: 1.35;
+}
+
 /* Architecture Pipeline Steps */
 .arch-pipeline {
     display: grid;
@@ -305,7 +371,7 @@ h2 { font-size: 1.75rem; margin-bottom: 18px; border-left: 4px solid var(--accen
     margin-bottom: 0;
 }
 
-/* Architecture Two-Column Mechanism Cards (Fallback & MongoDB Cache) */
+/* Architecture Two-Column Mechanism Cards (Fallback & MongoDB Cache / Testing) */
 .arch-columns-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
@@ -418,9 +484,15 @@ h2 { font-size: 1.75rem; margin-bottom: 18px; border-left: 4px solid var(--accen
 /* Media Gallery Grid (Screenshots & Video Demos) */
 .media-gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
     gap: 22px;
     margin-top: 16px;
+}
+
+@media (max-width: 600px) {
+    .media-gallery-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 .media-card {
@@ -439,15 +511,22 @@ h2 { font-size: 1.75rem; margin-bottom: 18px; border-left: 4px solid var(--accen
     align-items: center;
     justify-content: center;
     overflow: hidden;
+    padding: 6px;
+}
+
+.media-frame a {
+    display: block;
+    width: 100%;
 }
 
 .media-frame img,
 .media-frame video {
     width: 100%;
     height: auto;
-    max-height: 290px;
-    object-fit: cover;
+    max-height: 360px;
+    object-fit: contain;
     display: block;
+    border-radius: 6px;
 }
 
 .media-caption {

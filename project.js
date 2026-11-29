@@ -113,7 +113,7 @@ async function loadProjectDetail() {
             <div class="arch-columns-grid">
                 ${arch.fallbackMechanism ? `
                     <div class="arch-mechanism-card fallback-card">
-                        <span class="badge">${arch.fallbackMechanism.badge || 'Graceful Degradation'}</span>
+                        <span class="badge">${arch.fallbackMechanism.badge || 'Resilience & Error Handling'}</span>
                         <h3>${arch.fallbackMechanism.title}</h3>
                         <p>${arch.fallbackMechanism.description}</p>
                         <ul class="styled-list">
@@ -123,7 +123,7 @@ async function loadProjectDetail() {
                 ` : ''}
                 ${arch.cacheMechanism ? `
                     <div class="arch-mechanism-card cache-card">
-                        <span class="badge">${arch.cacheMechanism.badge || 'Async Caching'}</span>
+                        <span class="badge">${arch.cacheMechanism.badge || 'Architecture & Verification'}</span>
                         <h3>${arch.cacheMechanism.title}</h3>
                         <p>${arch.cacheMechanism.description}</p>
                         <ul class="styled-list">
@@ -224,8 +224,8 @@ async function loadProjectDetail() {
                 </div>
                 <div class="launch-banner">
                     <div>
-                        <strong>Ready to run the Sorting Hat locally?</strong>
-                        <p>Once your local Uvicorn server is listening on port 8000, click below to open the application in a new browser tab:</p>
+                        <strong>Ready to run the application locally?</strong>
+                        <p>Once your local server is listening, click below to open the live application in a new browser tab:</p>
                     </div>
                     <div class="card-actions" style="margin-top: 0;">
                         <a href="${project.liveUrl || 'http://127.0.0.1:8000'}" target="_blank" rel="noopener noreferrer" class="btn btn-launch">
@@ -243,8 +243,8 @@ async function loadProjectDetail() {
 
         const mediaGalleryHtml = Array.isArray(dd.mediaGallery) && dd.mediaGallery.length ? `
             <section class="card-section">
-                <h2>Interactive Media & Execution Gallery</h2>
-                <p class="section-note">Screenshots and live video captures showcasing the split-screen selector, dynamic house/nation themes, flanking side crests, MongoDB cache hits, and Wikipedia error handling.</p>
+                <h2>Execution Walkthroughs, Test Reports & Media Gallery</h2>
+                <p class="section-note">Live API execution traces, error-handling verification, automated test suite outputs (MockMvc, Mockito, JUnit 5), and interactive application captures. Click any screenshot to inspect full resolution.</p>
                 <div class="media-gallery-grid">
                     ${dd.mediaGallery.map(item => `
                         <figure class="media-card">
@@ -292,7 +292,7 @@ async function loadProjectDetail() {
 
             ${dd.architectureSummary || pipelineHtml || diagramPath || componentsHtml || archMechanismsHtml ? `
                 <section class="card-section architecture-tab-section">
-                    <h2>System Architecture, Layers & Resilience Mechanisms</h2>
+                    <h2>System Architecture, Layers & Engineering Highlights</h2>
                     ${dd.architectureSummary ? `<p>${dd.architectureSummary}</p>` : ''}
                     ${pipelineHtml ? `<div class="arch-pipeline">${pipelineHtml}</div>` : ''}
                     ${diagramPath ? `
@@ -318,7 +318,7 @@ async function loadProjectDetail() {
 
                     ${archMechanismsHtml ? `
                         <div class="arch-layers-block">
-                            <h3 class="sub-heading">Fault-Tolerant Fallback & Asynchronous Caching Architecture</h3>
+                            <h3 class="sub-heading">Engineering Resilience, Error Handling & Verification</h3>
                             ${archMechanismsHtml}
                         </div>
                     ` : ''}

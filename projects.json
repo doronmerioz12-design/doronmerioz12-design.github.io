@@ -1,6 +1,163 @@
 {
   "projects": [
     {
+      "id": "projectdnd",
+      "title": "Project DnD (projectdnd)",
+      "subtitle": "Spring Boot 3 & Java 21 RPG Backend with Stateless JWT Security, PostgreSQL, Spring AI (Gemini 2.5 Flash) & 64-Test Suite",
+      "category": "Backend Architecture & Spring Ecosystem",
+      "year": "2026",
+      "status": "Completed",
+      "displayType": "ARCHITECTURE_DIAGRAM",
+      "githubUrl": "https://github.com/doronmerioz12-design",
+      "highlights": [
+        "Stateless JWT authentication and registration/login endpoints (/api/auth/register, /api/auth/login) secured via Spring Security filter chain",
+        "RPG character progression and mana management persisted in PostgreSQL using Spring Data JPA repositories and entities",
+        "Rune channeling and spell casting (/api/game/cast-rune, /api/game/cast-spell) with polyhedral dice rolls, Difficulty Class (DC) checks, and level modifiers",
+        "Dynamic AI-generated narrative stories via Spring AI with Gemini 2.5 Flash (StorytellerService) and graceful deterministic fallback",
+        "Centralized HTTP 400 error responses for game-logic rule violations ('Not enough mana!') via GlobalExceptionHandler (@RestControllerAdvice)",
+        "Comprehensive 64-test verification suite (AllTestsSuite) using JUnit 5, Mockito, and MockMvc with formatted CustomReportWatcher output"
+      ],
+      "techStack": [
+        "Java 21",
+        "Spring Boot",
+        "Spring Security & JWT",
+        "Spring Data JPA & PostgreSQL",
+        "Spring AI with Gemini 2.5 Flash",
+        "Global Exception Handling",
+        "JUnit 5",
+        "Mockito",
+        "MockMvc"
+      ],
+      "architecture": {
+        "diagramPath": "assets/projectdnd_architecture.png",
+        "diagramCaption": "Project DnD (projectdnd) — Spring Boot 3, Stateless JWT Security, Spring Data JPA, Spring AI & 64-Test Architecture",
+        "components": [
+          {
+            "name": "Spring Security & JWT Filter Chain (security/)",
+            "role": "Stateless Authentication & Authorization",
+            "details": "SecurityConfig, JwtAuthenticationFilter, and JwtService authenticate incoming Bearer tokens, expose public /api/auth/** endpoints, and protect /api/game/** routes (returning HTTP 401/403 for unauthenticated requests)."
+          },
+          {
+            "name": "REST API Controllers (AuthController & GameController)",
+            "role": "Web & Endpoint Layer",
+            "details": "Handles player registration and JWT login (/api/auth/register, /api/auth/login) alongside core RPG actions: POST /api/game/cast-rune, POST /api/game/cast-spell, and POST /api/game/rest."
+          },
+          {
+            "name": "RPG Combat & Progression Engine (GameService & DiceService)",
+            "role": "Core Domain Logic & RNG Mechanics",
+            "details": "Validates character mana reserves, rolls polyhedral dice (d4–d100), applies character level and class modifiers, evaluates spell Difficulty Class (DC) thresholds, and updates persistent character state."
+          },
+          {
+            "name": "Generative AI Dungeon Master (StorytellerService)",
+            "role": "Spring AI + Gemini 2.5 Flash Integration",
+            "details": "Constructs contextual prompts from the active character's class, chosen rune or spell, and dice outcome to generate immersive dark-fantasy combat narration via Gemini 2.5 Flash, with a deterministic fallback if the AI service is unavailable."
+          },
+          {
+            "name": "Centralized Error Enforcement (GlobalExceptionHandler)",
+            "role": "@RestControllerAdvice • HTTP 400 Handler",
+            "details": "Intercepts domain rule violations (such as insufficient mana) and returns structured HTTP 400 Bad Request JSON payloads ({path, error, message, timestamp, status}) instead of raw 500 server errors."
+          },
+          {
+            "name": "PostgreSQL Persistence & 64-Test Suite (repository/ & test/)",
+            "role": "Spring Data JPA & Automated Verification",
+            "details": "UserRepository, SpellRepository, and DataInitializer manage relational persistence in PostgreSQL, verified by AllTestsSuite (64 tests across GameControllerTest, GameServiceTest, and DiceServiceTest) with CustomReportWatcher telemetry."
+          }
+        ],
+        "fallbackMechanism": {
+          "badge": "Spring AI Resilience • Centralized Error Handling",
+          "title": "Gemini 2.5 Flash Narrative Engine & GlobalExceptionHandler",
+          "description": "Combines dynamic LLM storytelling with strict, predictable REST error contracts so gameplay never crashes on external AI hiccups or invalid player actions.",
+          "points": [
+            "Dynamic Narrative Generation: StorytellerService integrates Spring AI with Google Gemini 2.5 Flash to craft custom dark-fantasy paragraphs reflecting the character's class (e.g., RUNE_MASTER), action (DEATH rune or LASER_EYE spell), and roll result.",
+            "Graceful AI Fallback: If the remote Gemini endpoint times out or is unreachable, StorytellerService falls back seamlessly to deterministic lore narration so the transaction still succeeds.",
+            "Structured HTTP 400 Game-Rule Enforcement: When a player attempts to channel a rune or cast a spell exceeding their current mana pool, GameService throws a domain exception caught by GlobalExceptionHandler.",
+            "Clean Error Contract: GlobalExceptionHandler returns an HTTP 400 Bad Request JSON object containing path, error ('Bad Request / Game Logic Rule'), message ('Not enough mana!'), timestamp, and status."
+          ]
+        },
+        "cacheMechanism": {
+          "badge": "64 Passing Tests • JUnit 5 + Mockito + MockMvc",
+          "title": "Multi-Layer 64-Test Verification Suite & CustomReportWatcher",
+          "description": "Engineered with a comprehensive test pyramid orchestrated by AllTestsSuite and instrumented with a JUnit 5 TestWatcher (CustomReportWatcher) that logs structured execution banners for every test case.",
+          "points": [
+            "Web & Security Slice Tests (GameControllerTest): Uses MockMvc to verify that unauthenticated requests to /api/game/** are blocked with HTTP 401/403, valid spell casts return HTTP 200 OK with updated mana, and insufficient mana returns HTTP 400 Bad Request.",
+            "Service-Layer Unit Tests (GameServiceTest): Uses Mockito to isolate GameService from PostgreSQL and Gemini AI, testing rest mana recovery, 'Not enough mana!' exceptions, database save failure propagation ('DB Error'), and successful spell execution.",
+            "Parameterized & Repeated RNG Tests (DiceServiceTest): Uses @ParameterizedTest and @RepeatedTest across all polyhedral dice (d4, d6, d8, d10, d12, d20, d100) to guarantee strict lower/upper bound invariants.",
+            "CustomReportWatcher Telemetry: Automatically prints each test's number, test class/method name, STATUS (PASSED/FAILED), INPUT parameters, EXPECTED outcome, and ACTUAL result."
+          ]
+        }
+      },
+      "deepDive": {
+        "overview": "Project DnD (projectdnd) is a modular Spring Boot 3 and Java 21 backend system that powers a tabletop-inspired dark-fantasy RPG API. Players register and authenticate via stateless JWT tokens, manage persistent characters (Race, CharacterClass, Level, and Mana) in PostgreSQL via Spring Data JPA, channel runes and cast spells evaluated with polyhedral dice rolls and level modifiers, and receive real-time AI-generated combat narratives powered by Spring AI and Google Gemini 2.5 Flash. Rule violations are enforced via a centralized GlobalExceptionHandler returning structured HTTP 400 responses, and the entire architecture is validated by a 64-test automated suite (AllTestsSuite) with CustomReportWatcher console reports.",
+        "architectureSummary": "Every request flows through the stateless Spring Security JWT filter chain into REST controllers, delegates domain rules and dice mechanics to the service layer, persists state changes transactionally in PostgreSQL, and enriches responses with Gemini 2.5 Flash storytelling.",
+        "pipelineStages": [
+          {
+            "title": "Stateless JWT Auth",
+            "desc": "Player registers or logs in via /api/auth/* to receive a signed Bearer JWT validated on every /api/game/* request."
+          },
+          {
+            "title": "Mana & Rule Validation",
+            "desc": "GameService loads character state from PostgreSQL and verifies sufficient mana; violations trigger HTTP 400 via GlobalExceptionHandler."
+          },
+          {
+            "title": "Dice Roll & Modifiers",
+            "desc": "DiceService executes d20/polyhedral rolls, adding character level bonuses or comparing against Spell Difficulty Class (DC)."
+          },
+          {
+            "title": "Gemini 2.5 Flash Story",
+            "desc": "StorytellerService invokes Spring AI (Gemini 2.5 Flash) with graceful fallback to generate custom combat narration."
+          },
+          {
+            "title": "JPA Commit & Response",
+            "desc": "Updated mana and character stats are saved to PostgreSQL and returned in ExecutionResultDto."
+          }
+        ],
+        "mediaGallery": [
+          {
+            "type": "image",
+            "tag": "API Execution • JWT + Rune Channeling",
+            "title": "JWT Registration & Channeling the DEATH Rune (POST /api/game/cast-rune)",
+            "path": "assets/sauron rune dnd.png",
+            "caption": "JWT authentication (/api/auth/register for 'Sauron the Dark Lord' as RUNE_MASTER) followed by POST /api/game/cast-rune channeling the DEATH rune with dice roll (13) + level modifier (10) = 23, mana deduction (20 spent, 80 remaining), and Gemini 2.5 Flash narrative story."
+          },
+          {
+            "type": "image",
+            "tag": "API Execution • Spell Casting & DC Check",
+            "title": "Casting LASER_EYE Spell with DC Evaluation (POST /api/game/cast-spell)",
+            "path": "assets/sauron magic spell dnd.png",
+            "caption": "Casting LASER_EYE via POST /api/game/cast-spell with Difficulty Class (DC 10) roll evaluation (Roll: 19), mana update (10 mana spent, 30 remaining), and dynamic AI story narration."
+          },
+          {
+            "type": "image",
+            "tag": "Error Handling • HTTP 400 Bad Request",
+            "title": "Game-Logic Rule Enforcement via GlobalExceptionHandler",
+            "path": "assets/sauron rune fail dnd.png",
+            "caption": "Attempting to channel the ASTRAL rune with manaCost: 999 triggers centralized game-logic enforcement, returning a structured HTTP 400 Bad Request JSON payload ('Not enough mana!') via GlobalExceptionHandler."
+          },
+          {
+            "type": "image",
+            "tag": "MockMvc • Web & Security Tests",
+            "title": "GameControllerTest — MockMvc Security & Endpoint Verification (Tests #62–#64)",
+            "path": "assets/gamecontroller_tests.png",
+            "caption": "Web and security integration tests (MockMvc) verifying HTTP 401 on unauthenticated requests to /api/game/rest, HTTP 200 OK on valid FIREBALL spell cast, and HTTP 400 Bad Request on insufficient mana."
+          },
+          {
+            "type": "image",
+            "tag": "Mockito • Service Unit Tests",
+            "title": "GameServiceTest — Service-Layer Unit Tests with Mockito (Tests #59–#61)",
+            "path": "assets/game_service_tests.png",
+            "caption": "Service-layer unit tests (Mockito) covering insufficient mana RuntimeException ('Not enough mana!'), PostgreSQL database save failure handling ('DB Error' during takeRest), and successful FIREBALL spell casting."
+          },
+          {
+            "type": "image",
+            "tag": "JUnit 5 • Parameterized & Repeated Tests",
+            "title": "DiceServiceTest — Polyhedral Dice Roller Verification (d4–d100)",
+            "path": "assets/dice_tests.png",
+            "caption": "Parameterized and repeated unit tests (@ParameterizedTest, @RepeatedTest) validating boundary invariants for the polyhedral dice roller (d4–d100) formatted by CustomReportWatcher."
+          }
+        ]
+      }
+    },
+    {
       "id": "ultra",
       "title": "ULTRA — Bletchley Park Intelligence Pipeline",
       "subtitle": "Modular Java & PostgreSQL Cryptanalysis, Gemini Classification & Observer Routing Engine",
