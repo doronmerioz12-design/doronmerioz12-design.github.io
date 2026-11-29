@@ -745,9 +745,11 @@ footer {
     margin-bottom: 6px;
 }
 
-/* ULTRA Deep Dive Custom Background Overlay */
+/* ULTRA & Project DnD Deep Dive Custom Background Overlay */
 body.ultra-deep-dive .top-nav,
-body.ultra-deep-dive footer {
+body.ultra-deep-dive footer,
+body.dnd-deep-dive .top-nav,
+body.dnd-deep-dive footer {
     background: rgba(10, 15, 28, 0.88);
     backdrop-filter: blur(6px);
 }
@@ -756,12 +758,24 @@ body.ultra-deep-dive .project-hero,
 body.ultra-deep-dive .card-section,
 body.ultra-deep-dive .component-card,
 body.ultra-deep-dive .algo-card,
-body.ultra-deep-dive .run-showcase-card {
-    background: rgba(10, 15, 28, 0.84);
-    backdrop-filter: blur(5px);
+body.ultra-deep-dive .run-showcase-card,
+body.dnd-deep-dive .project-hero,
+body.dnd-deep-dive .card-section,
+body.dnd-deep-dive .component-card,
+body.dnd-deep-dive .arch-mechanism-card,
+body.dnd-deep-dive .pipeline-step,
+body.dnd-deep-dive .media-card {
+    background: rgba(10, 15, 28, 0.82);
+    backdrop-filter: blur(6px);
     border: 1px solid rgba(148, 163, 184, 0.25);
     border-radius: 12px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+}
+
+body.ultra-deep-dive .project-hero,
+body.ultra-deep-dive .card-section,
+body.dnd-deep-dive .project-hero,
+body.dnd-deep-dive .card-section {
     padding: 24px;
     margin-bottom: 24px;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
 }

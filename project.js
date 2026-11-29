@@ -48,7 +48,9 @@ async function loadProjectDetail() {
         document.title = `${project.title} | Deep Dive`;
 
         const isUltra = project.id === 'ultra';
+        const isDnd = project.id === 'projectdnd';
         document.body.classList.toggle('ultra-deep-dive', isUltra);
+        document.body.classList.toggle('dnd-deep-dive', isDnd);
 
         if (isUltra) {
             const bgImage = encodeURI('assets/enigma backgorund image.webp');
@@ -57,6 +59,13 @@ async function loadProjectDetail() {
             document.body.style.backgroundPosition = 'center top';
             document.body.style.backgroundAttachment = 'fixed';
             document.body.style.backgroundColor = '#0a0f1c';
+        } else if (isDnd) {
+            const bgImage = encodeURI('assets/dnd_dice_background.jpg');
+            document.body.style.backgroundImage = `url("${bgImage}")`;
+            document.body.style.backgroundSize = 'cover';
+            document.body.style.backgroundPosition = 'center center';
+            document.body.style.backgroundAttachment = 'fixed';
+            document.body.style.backgroundColor = '#080b14';
         } else {
             document.body.style.backgroundImage = '';
             document.body.style.backgroundSize = '';
